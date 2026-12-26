@@ -1,0 +1,10 @@
+{
+  "name": "AURORA AI",
+  "short_name": "Aurora",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111116",
+  "theme_color": "#111116",
+  "description": "Prototipo dell'assistente virtuale Aurora",
+  "icons": []
+}

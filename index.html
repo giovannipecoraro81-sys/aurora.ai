@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111116">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>AURORA AI</title>
+</head>
+<body>
+<main class="app">
+  <header><span class="logo">AURORA</span><span class="status" id="status">Pronta</span></header>
+  <section class="portrait">
+    <div class="orb">A</div>
+    <p class="name">Aurora</p>
+    <p class="subtitle">La tua compagna virtuale</p>
+  </section>
+  <section class="chat" id="chat" aria-live="polite">
+    <div class="bubble aurora">Ciao! Sono Aurora. Per ora sto imparando a conoscerti. Da dove vuoi iniziare?</div>
+  </section>
+  <section class="controls">
+    <button id="mic" class="mic" aria-label="Parla">🎙️</button>
+    <button id="stop" class="secondary">Ferma voce</button>
+  </section>
+  <p class="hint">Premi il microfono, parla e attendi la risposta.</p>
+  <footer><span>Versione prototipo 0.1</span><button id="clear">Cancella chat</button></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
