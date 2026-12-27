@@ -28,7 +28,9 @@ function speak(text) {
   u.lang = 'it-IT';
   u.rate = 1;
   u.pitch = 1.02;
-  u.onend = () => statusEl.textContent = 'Pronta';
+  u.onend = () => {
+    statusEl.textContent = 'Pronta';
+  };
 
   speechSynthesis.speak(u);
   statusEl.textContent = 'Aurora sta parlando…';
@@ -48,28 +50,27 @@ async function reply(text) {
 
     const data = await response.json();
 
-    if (response.status === 503) {
-      const answer =
-        'Il collegamento con il mio server funziona! Il modello di intelligenza artificiale deve ancora essere configurato.';
-      addBubble(answer, 'aurora');
-      speak(answer);
-      return;
-    }
-
     if (!response.ok) {
-      throw new Error('Errore del server');
+      throw new Error(
+        'Errore HTTP ' + response.status +
+        ': ' + (data.error || 'Errore sconosciuto')
+      );
     }
 
-    const answer = data.message || 'Ho ricevuto la risposta dal server.';
+    const answer =
+      data.message || 'Risposta non disponibile.';
+
     addBubble(answer, 'aurora');
     speak(answer);
 
   } catch (error) {
     const answer =
-      'Non riesco a raggiungere il mio server. Controlliamo il collegamento.';
+      'Problema di collegamento: ' + error.message;
+
     addBubble(answer, 'aurora');
-    speak(answer);
     statusEl.textContent = 'Errore di connessione';
+
+    console.error('Errore Aurora AI:', error);
   }
 }
 
@@ -84,7 +85,9 @@ if (!SpeechRecognition) {
     rec.interimResults = false;
     rec.maxAlternatives = 1;
 
-    rec.onstart = () => statusEl.textContent = 'Ti ascolto…';
+    rec.onstart = () => {
+      statusEl.textContent = 'Ti ascolto…';
+    };
 
     rec.onresult = e => {
       const text = e.results[0][0].transcript;
@@ -114,11 +117,13 @@ document.getElementById('stop').onclick = () => {
   if ('speechSynthesis' in window) {
     speechSynthesis.cancel();
   }
+
   statusEl.textContent = 'Pronta';
 };
 
 document.getElementById('clear').onclick = () => {
   chat.innerHTML = '';
+
   addBubble(
     'Conversazione cancellata. Da dove ripartiamo?',
     'aurora'
@@ -127,6 +132,8 @@ document.getElementById('clear').onclick = () => {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(error => {
+      console.error('Errore Service Worker:', error);
+    });
   });
 }
