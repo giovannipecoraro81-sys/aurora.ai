@@ -10,21 +10,41 @@
 </head>
 <body>
 <main class="app">
-  <header><span class="logo">AURORA</span><span class="status" id="status">Pronta</span></header>
+
+  <header>
+    <span class="logo">AURORA</span>
+    <span class="status" id="status">Pronta</span>
+  </header>
+
   <section class="portrait">
-    <div class="orb">A</div>
+    <img
+      class="aurora-face"
+      src="file_000000000c0491f4976360fcb31edf48.png"
+      alt="Volto di Aurora">
     <p class="name">Aurora</p>
-    <p class="subtitle">La tua compagna virtuale</p>
+    <p class="subtitle">La tua assistente virtuale AI</p>
   </section>
+
   <section class="chat" id="chat" aria-live="polite">
-    <div class="bubble aurora">Ciao! Sono Aurora. Per ora sto imparando a conoscerti. Da dove vuoi iniziare?</div>
+    <div class="bubble aurora">
+      Ciao! Sono Aurora. Per ora sto imparando a conoscerti. Da dove vuoi iniziare?
+    </div>
   </section>
+
   <section class="controls">
     <button id="mic" class="mic" aria-label="Parla">🎙️</button>
     <button id="stop" class="secondary">Ferma voce</button>
   </section>
-  <p class="hint">Premi il microfono, parla e attendi la risposta.</p>
-  <footer><span>Versione prototipo 0.1</span><button id="clear">Cancella chat</button></footer>
+
+  <p class="hint">
+    Premi il microfono, parla e attendi la risposta.
+  </p>
+
+  <footer>
+    <span>Versione prototipo 0.1</span>
+    <button id="clear">Cancella chat</button>
+  </footer>
+
 </main>
 <script src="app.js"></script>
 </body>
