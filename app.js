@@ -35,10 +35,12 @@ function getItalianVoice() {
   if (!italian.length) return null;
 
   const preferred = italian.find(voice =>
-    /alice|lucia|elsa|federica|google italiano/i.test(voice.name)
+    /google italiano|it-it.*female|female.*it-it/i.test(voice.name)
   );
 
-  return preferred || italian[0];
+  return preferred || italian.find(voice =>
+    voice.lang.toLowerCase() === 'it-it'
+  ) || italian[0];
 }
 
 function speak(text) {
@@ -58,8 +60,8 @@ function speak(text) {
     utterance.voice = voice;
   }
 
-  utterance.rate = 0.96;
-  utterance.pitch = 1.04;
+  utterance.rate = 0.92;
+  utterance.pitch = 1.0;
   utterance.volume = 1;
 
   utterance.onstart = () => {
