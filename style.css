@@ -43,14 +43,14 @@ header {
 
 .aurora-face {
   display: block;
-  width: 190px;
-  height: 190px;
+  width: 125px;
+  height: 125px;
   margin: auto;
   object-fit: cover;
   object-position: center 30%;
   border-radius: 50%;
-  border: 3px solid #a65d85;
-  box-shadow: 0 0 35px #a65d8566, 0 0 65px #000;
+  border: 2px solid #a65d85;
+  box-shadow: 0 0 25px #a65d8566, 0 0 65px #000;
 }
 
 .name {
