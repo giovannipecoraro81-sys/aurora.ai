@@ -3,7 +3,7 @@ const chat = document.getElementById('chat');
 const statusEl = document.getElementById('status');
 const mic = document.getElementById('mic');
 
-const API_URL = 'https://aurora-ai.giovannipecoraro-81.workers.dev';
+const API_URL = 'https://aurora-ai.giovanni-pecoraro-81.workers.dev';
 
 const SpeechRecognition =
   window.SpeechRecognition || window.webkitSpeechRecognition;
